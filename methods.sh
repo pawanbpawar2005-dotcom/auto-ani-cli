@@ -4,11 +4,11 @@ watch()
 }
 single_download()
 {
-    ani-cli -d -e $episode_number $anime_name
+    ani-cli -d -e $episode_number -q $video_quality $anime_name
 }
 multiple_download()
 {
-    ani-cli -d -r $start-$end $anime_name
+    ani-cli -d -r $start-$end -q $video_quality $anime_name
 }
 download()
 {
@@ -23,14 +23,18 @@ download()
                     1)
                         echo "Enter Episode Number:"
                         read episode_number
-                        single_download "$episode_number" "$anime_name";;
+                        echo "Enter Video Quality:"
+                        read video_quality
+                        single_download "$episode_number" "$video_quality" "$anime_name";;
                         
                     2)
                         echo "Enter Starting Episode:"
                         read start
                         echo "Enter Ending Episode:"
                         read end
-                        multiple_download "$start" "$end" "$anime_name";;
+                        echo "Enter Video Quality:"
+                        read video_quality
+                        multiple_download "$start" "$end" "$video_quality" "$anime_name";;
                 esac
             done
             
