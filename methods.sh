@@ -1,6 +1,10 @@
 watch()
 {
-    ani-cli $anime_name
+    echo "Enter Episode Number:"
+    read episode_number
+    echo "Enter Video Quality:"
+    read video_quality
+    ani-cli -e $episode_number -q $video_quality $anime_name
 }
 single_download()
 {
